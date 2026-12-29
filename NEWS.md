@@ -1,3 +1,10 @@
+## v2.1.0 - In progress
+
+### Tech Debt
+* Add DeployConfig.json (ADR-0013 Configuration Management) ([EDGEDCB-79](https://folio-org.atlassian.net/browse/EDGEDCB-79))
+
+---
+
 ## v2.0.0 -  2026-04-17
 
 ### Breaking changes

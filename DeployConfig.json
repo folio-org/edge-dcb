@@ -1,0 +1,97 @@
+{
+  "_disclaimer": "Default values are calibrated against the bugfest reference baseline of 3 standalone tenants and 11 consortia tenants. See ADR-0013 (Module configuration management) for the governance model behind this file.",
+  "description": "edge-dcb configuration template",
+  "moduleDefaults": {
+    "resources": [
+      {
+        "name": "cpu",
+        "value": "64",
+        "description": "CPU request/limit for the edge-dcb container"
+      },
+      {
+        "name": "memory",
+        "value": "1024",
+        "description": "Memory hard limit for the edge-dcb container in MiB"
+      },
+      {
+        "name": "memoryReservation",
+        "value": "896",
+        "description": "Memory reservation (soft limit) for the edge-dcb container in MiB"
+      }
+    ],
+    "java": [
+      {
+        "name": "xmx",
+        "value": "768m",
+        "description": "Maximum Java heap size"
+      },
+      {
+        "name": "MaxMetaspaceSize",
+        "value": "128m",
+        "description": "Maximum Java metaspace size"
+      },
+      {
+        "name": "MetaspaceSize",
+        "value": "88m",
+        "description": "Initial Java metaspace size"
+      }
+    ],
+    "deployment": {
+      "isHaSupported": true,
+      "replicasRecommendedCount": 2,
+      "description": "edge-dcb is a stateless edge module and supports horizontal scaling."
+    },
+    "kong": {
+      "timeouts": {
+        "connect": "60s",
+        "send": "60s",
+        "read": "60s"
+      },
+      "description": "Default Kong proxy timeouts are sufficient for edge-dcb API requests."
+    },
+    "EnvVars": [
+      {
+        "name": "JAVA_OPTIONS",
+        "value": "-XX:MaxRAMPercentage=66.0 -Drequest_timeout_ms=7200000",
+        "description": "Additional JVM options applied to the edge-dcb process. Explicit heap settings (xmx) take precedence over MaxRAMPercentage.",
+        "type": "CONFIG",
+        "essential": false
+      },
+      {
+        "name": "FOLIO_CLIENT_OKAPIURL",
+        "value": null,
+        "description": "Base URL of the FOLIO gateway (Okapi/Kong) used by edge-dcb (folio.client.okapiUrl).",
+        "type": "CONFIG",
+        "essential": true
+      },
+      {
+        "name": "SECURE_STORE",
+        "value": "ephemeral",
+        "description": "Type of secure store holding institutional user credentials. Valid: ephemeral, AwsSsm, Vault. Use a non-ephemeral store in real environments.",
+        "type": "CONFIG",
+        "essential": true
+      },
+      {
+        "name": "SECURE_STORE_PROPS",
+        "value": null,
+        "description": "Path to the properties file with the secure store configuration (secure_store_props).",
+        "type": "CONFIG",
+        "essential": true
+      },
+      {
+        "name": "SYSTEM_USER_PASSWORD",
+        "value": null,
+        "description": "System user password. Not used functionally, but required to avoid dependency injection errors from folio-spring-system-user.",
+        "type": "CONFIG",
+        "essential": true
+      },
+      {
+        "name": "ACTUATOR_EXPOSURE",
+        "value": "health,info,loggers",
+        "description": "Comma-separated list of Spring Boot actuator endpoints exposed under /admin.",
+        "type": "CONFIG",
+        "essential": false
+      }
+    ]
+  }
+}
